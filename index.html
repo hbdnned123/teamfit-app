@@ -369,21 +369,35 @@
     }
     .category-chip .remove-cat-btn:hover { color: #ef4444; }
 
-    /* 팜플렛 접기/펼치기 아코디언 */
+    /* 팜플렛 접기/펼치기 아코디언 (샘플 강조) */
     .pamphlet-toggle-btn {
       width: 100%;
-      background: #f0fdf4;
-      border: 1px dashed #86efac;
-      color: #166534;
-      padding: 10px;
-      border-radius: 8px;
+      background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+      border: 2px solid #34d399;
+      color: #065f46;
+      padding: 13px 14px;
+      border-radius: 12px;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-bottom: 12px;
+      box-shadow: 0 4px 10px -2px rgba(16, 185, 129, 0.18);
+      transition: transform 0.15s;
+    }
+    .pamphlet-toggle-btn:active {
+      transform: scale(0.98);
+    }
+    .pamphlet-toggle-pill {
+      background: #059669;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
     .pamphlet-content-wrap {
       display: none;
@@ -806,6 +820,22 @@
           <span class="badge" id="step1-task-count-badge">0개 담김</span>
         </div>
 
+        <!-- 샘플(예시 템플릿) 강조 배너 (상단 배치로 시인성 극대화) -->
+        <button class="pamphlet-toggle-btn" id="btn-toggle-pamphlet">
+          <div style="text-align: left;">
+            <div style="font-size: 13px; font-weight: 900;">✨ 예시 업무 샘플에서 바로 담기</div>
+            <div style="font-size: 11px; font-weight: 600; color: #047857; margin-top: 2px;">자료조사 · PPT 제작 · 발표 · 보고서 템플릿</div>
+          </div>
+          <span class="pamphlet-toggle-pill" id="pamphlet-toggle-icon">샘플 열기 ▼</span>
+        </button>
+
+        <div class="pamphlet-content-wrap" id="pamphlet-content-wrap">
+          <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 10px;">
+            * <strong>[+ 담기]</strong> 버튼을 누르면 해당 업무와 카테고리가 내 목록으로 바로 들어옵니다.
+          </p>
+          <div id="pamphlet-templates-container"></div>
+        </div>
+
         <!-- 가중치 추천 기준 박스 -->
         <div class="weight-guide-box">
           <div class="weight-guide-title">💡 팀핏의 가중치 추천 기준</div>
@@ -820,7 +850,7 @@
         <label>생성된 카테고리 목록 (불필요한 것은 X로 제외)</label>
         <div class="category-chip-container" id="category-chips-wrap">
           <span style="font-size: 12px; color: var(--text-muted); padding: 4px 0;">
-            카테고리가 없습니다. 팜플렛에서 업무를 담거나 아래에서 추가하세요.
+            카테고리가 없습니다. 위 샘플에서 업무를 담거나 아래에서 추가하세요.
           </span>
         </div>
 
@@ -849,19 +879,6 @@
             <select id="custom-task-category" style="flex: 1;"></select>
             <button class="btn btn-primary btn-sm" id="btn-add-custom-task" style="white-space: nowrap;">+ 할 일 추가</button>
           </div>
-        </div>
-
-        <!-- 팜플렛 안내글 아코디언 토글 -->
-        <button class="pamphlet-toggle-btn" id="btn-toggle-pamphlet">
-          <span>📖 카테고리별 예시 팜플렛 & 추천 묶음 보기</span>
-          <span id="pamphlet-toggle-icon">▼ 열기</span>
-        </button>
-
-        <div class="pamphlet-content-wrap" id="pamphlet-content-wrap">
-          <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 10px;">
-            * <strong>[+ 담기]</strong> 버튼을 누르면 해당 업무와 카테고리가 내 목록으로 바로 들어옵니다.
-          </p>
-          <div id="pamphlet-templates-container"></div>
         </div>
 
         <!-- 카테고리별 가로 슬라이드 캐러셀 뷰 -->
@@ -898,50 +915,58 @@
         <button class="btn btn-secondary btn-sm" id="btn-back-to-category">← 카테고리로 돌아가기</button>
       </div>
 
-      <!-- 카드: 묶음 설정 영역 -->
+      <!-- 카드 1: 묶음 설정 개요 & 추천 조합 토글 -->
       <div class="card">
         <div class="card-title">
-          <span>3. 1인 일괄 배정 묶음 설정</span>
+          <span>🔗 1인 일괄 배정 묶음</span>
           <span class="badge" id="bundle-count-badge">0개 묶음</span>
         </div>
-
-        <div class="alert-banner alert-warning" style="font-size: 12px; margin-bottom: 10px;">
-          ⚠️ 많은 묶음은 공정한 분배가 불가할 수 있습니다. (3개 이하 권장)
-        </div>
-
-        <div style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 10px; margin-bottom: 12px; font-size: 11px; color: #92400e; line-height: 1.5;">
-          <strong>💡 추천 묶음 조합 예시:</strong><br>
-          • <strong>자료 조사 기본</strong>: 자료 탐색 + 신뢰성 확인 + 출처 정리<br>
-          • <strong>PPT 제작</strong>: 목차 구성 + PPT 초안 제작<br>
-          • <strong>발표 준비</strong>: 발표 파트 분배 + 대본 작성<br>
-          • <strong>보고서 기본</strong>: 목차 구성 + 서론 + 결론<br>
-          • <strong>최종 검토</strong>: 발표 흐름 수정 + 최종 검토 + 파일 정리
-        </div>
-
-        <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 8px;">
-          서로 다른 카테고리의 일이라도 체크 후 <strong>[1인 묶음으로 묶기]</strong>를 누르면 묶음별로 고유 색상이 지정되어 한 사람에게 배정됩니다.
+        <p style="font-size: 12px; color: #334155; line-height: 1.5; margin-bottom: 10px;">
+          서로 다른 카테고리라도 체크해서 묶으면 <strong>한 사람에게 일괄 배정</strong>됩니다.
         </p>
+        <div class="alert-banner alert-warning" style="font-size: 11px; margin-bottom: 10px; padding: 8px 12px;">
+          ⚠️ 공정한 분배를 위해 묶음은 <strong>3개 이하</strong>를 권장합니다.
+        </div>
+
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-bundle-guide" onclick="toggleBundleGuide()" style="width: 100%; justify-content: space-between; background: #fffbeb; border: 1px solid #fde68a; color: #92400e; padding: 9px 12px;">
+          <span>💡 추천 묶음 조합 예시 보기</span>
+          <span id="bundle-guide-icon">열기 ▼</span>
+        </button>
+        <div id="bundle-guide-content" style="display: none; background: #fffbeb; border: 1px solid #fde68a; border-top: none; border-radius: 0 0 8px 8px; padding: 10px 12px; font-size: 11px; color: #78350f; line-height: 1.7;">
+          <div>• <strong>자료 조사 기본</strong>: 자료 탐색 + 신뢰성 확인 + 출처 정리</div>
+          <div>• <strong>PPT 제작</strong>: 목차 구성 + PPT 초안 제작</div>
+          <div>• <strong>발표 준비</strong>: 발표 파트 분배 + 대본 작성</div>
+          <div>• <strong>보고서 기본</strong>: 목차 구성 + 서론 + 결론</div>
+          <div>• <strong>최종 검토</strong>: 발표 흐름 수정 + 최종 검토 + 파일 정리</div>
+        </div>
+      </div>
+
+      <!-- 카드 2: 묶을 업무 선택 (카테고리 가로 슬라이드) -->
+      <div class="card">
+        <div class="card-title">
+          <span>1. 묶을 업무 선택하기</span>
+          <span style="font-size: 11px; color: var(--text-muted); font-weight: 600;">가로로 밀어보기 ➡️</span>
+        </div>
 
         <!-- 묶음 액션 바 -->
         <div class="bundle-bar" id="bundle-bar" style="display: none;">
           <span id="bundle-bar-text">2개 선택됨</span>
-          <button class="btn btn-warning btn-sm" id="btn-bundle-selected">선택한 업무 1인 묶음으로 묶기 🔗</button>
+          <button class="btn btn-warning btn-sm" id="btn-bundle-selected">선택한 업무 묶기 🔗</button>
         </div>
 
-        <label>할 일 목록 (카테고리별 가로 슬라이드 ➡️)</label>
         <div class="carousel-container" id="bundle-carousel-wrap"></div>
+      </div>
 
-        <!-- 묶음 개별 해제 관리 목록 (요청 2번 반영) -->
-        <div style="margin-top: 14px;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-            <label style="margin: 0; font-weight: 800; font-size: 13px;">🔗 현재 생성된 묶음 목록 (개별 해제)</label>
-            <span class="badge" id="step2-bundle-list-badge">0개</span>
-          </div>
-          <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 8px;">
-            아래에서 묶음별 업무를 확인하고, <strong>[묶음 전체 해제 ❌]</strong> 또는 업무별 <strong>[해제]</strong> 버튼으로 편리하게 풀 수 있습니다.
-          </p>
-          <div id="step2-active-bundles-list" style="display: flex; flex-direction: column; gap: 8px;"></div>
+      <!-- 카드 3: 생성된 묶음 목록 관리 -->
+      <div class="card">
+        <div class="card-title">
+          <span>2. 생성된 묶음 확인 및 해제</span>
+          <span class="badge" id="step2-bundle-list-badge">0개</span>
         </div>
+        <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 10px;">
+          <strong>[묶음 전체 해제 ❌]</strong> 또는 업무별 <strong>[해제]</strong> 버튼으로 바로 풀 수 있습니다.
+        </p>
+        <div id="step2-active-bundles-list" style="display: flex; flex-direction: column; gap: 8px;"></div>
       </div>
 
       <button class="btn btn-primary" id="btn-go-member" style="padding: 14px; font-size: 15px;">
@@ -1102,68 +1127,115 @@
         </div>
       </div>
 
-      <!-- 탭 3: 재조율 탭 (수정사항 4, 5번: 하차/합류 규칙 차별화 & 추가 업무/미완료 묶음) -->
+      <!-- 탭 3: 재조율 탭 (4단계 카드형 가독성 디자인) -->
       <div id="tab-content-rebalance" class="tab-pane" style="display: none;">
+        <!-- 안내 배너 -->
+        <div class="alert-banner alert-warning" style="font-size: 11px; line-height: 1.5; margin-bottom: 12px;">
+          <div>
+            <strong>⚖️ 재조율 원칙</strong><br>
+            • <strong>하차 시</strong>: 선호보다 팀원 간 가중치 균등이 최우선<br>
+            • <strong>합류·업무 추가 시</strong>: 선호 반영 (과몰림 시 균등 우선)
+          </div>
+        </div>
+
+        <!-- 카드 1: 기존 팀원 상태 -->
         <div class="card">
           <div class="card-title">
-            <span>인원 변경 및 재조율</span>
-            <span class="badge badge-danger">재조율</span>
+            <span>1. 기존 팀원 상태 확인</span>
+            <span class="badge badge-danger">하차/복귀</span>
           </div>
+          <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 8px;">
+            하차한 팀원이 있으면 <strong>[하차 처리]</strong>를 눌러 미완료 업무를 분배 대상에 넣으세요.
+          </p>
+          <div id="rebalance-member-status-list"></div>
+        </div>
 
-          <div class="alert-banner alert-warning" style="font-size: 12px;">
-            ℹ️ 하차 시에는 가중치 균등이 최우선되며, 합류/업무 추가 시에는 선호를 반영하되 편차가 심해지면 가중치 균등이 우선됩니다.
+        <!-- 카드 2: 신규 팀원 합류 -->
+        <div class="card">
+          <div class="card-title">
+            <span>2. 신규 팀원 합류</span>
+            <span class="badge">선택</span>
           </div>
-
-          <!-- 1. 기존 팀원 이탈(하차) 체크 -->
-          <label style="margin-top: 10px;">1. 기존 팀원 상태 확인 (하차 시 버튼 클릭)</label>
-          <div id="rebalance-member-status-list" style="margin-bottom: 14px;"></div>
-
-          <!-- 2. 신규 팀원 합류 -->
-          <label>2. 신규 팀원 합류 (추가 시 입력)</label>
-          <div style="background: #f8fafc; border: 1px solid var(--border); padding: 10px; border-radius: 8px; margin-bottom: 14px;">
-            <div style="display: flex; gap: 6px; margin-bottom: 6px;">
-              <input type="text" id="rebalance-new-member-name" placeholder="신규 팀원 이름" style="flex: 1;">
-              <select id="rebalance-new-member-role" style="flex: 1.2;"></select>
-            </div>
-            <button class="btn btn-secondary btn-sm" id="btn-rebalance-add-member" style="width: 100%;">+ 신규 팀원 추가</button>
+          <div style="display: flex; gap: 6px; margin-bottom: 8px;">
+            <input type="text" id="rebalance-new-member-name" placeholder="신규 팀원 이름" style="flex: 1;">
+            <select id="rebalance-new-member-role" style="flex: 1.2;"></select>
           </div>
+          <button class="btn btn-secondary btn-sm" id="btn-rebalance-add-member" style="width: 100%; padding: 9px;">+ 신규 팀원 추가하기</button>
+        </div>
 
-          <!-- 3. 추가 업무 등록 폼 (수정사항 5번 반영) -->
-          <label>3. 재조율 중 추가 업무 등록</label>
-          <div style="background: #ffffff; border: 1px solid var(--border); padding: 10px; border-radius: 8px; margin-bottom: 14px;">
-            <div style="display: flex; gap: 6px; margin-bottom: 6px;">
-              <input type="text" id="rebalance-custom-task-name" placeholder="추가 업무 이름 (예: 긴급 보완)" style="flex: 1;">
-              <select id="rebalance-custom-task-stars" style="width: 85px;">
-                <option value="1">★ 1</option>
-                <option value="2">★ 2</option>
-                <option value="3" selected>★ 3</option>
-                <option value="4">★ 4</option>
-                <option value="5">★ 5</option>
-              </select>
-            </div>
-            <div style="display: flex; gap: 6px;">
-              <select id="rebalance-custom-task-category" style="flex: 1;"></select>
-              <button class="btn btn-primary btn-sm" id="btn-rebalance-add-task" style="white-space: nowrap;">+ 업무 추가</button>
-            </div>
+        <!-- 카드 3: 추가 업무 등록 -->
+        <div class="card">
+          <div class="card-title">
+            <span>3. 추가 업무 등록</span>
+            <span class="badge">선택</span>
           </div>
+          <div style="display: flex; gap: 6px; margin-bottom: 8px;">
+            <input type="text" id="rebalance-custom-task-name" placeholder="추가 업무 이름 (예: 긴급 보완)" style="flex: 1;">
+            <select id="rebalance-custom-task-stars" style="width: 85px;">
+              <option value="1">★ 1</option>
+              <option value="2">★ 2</option>
+              <option value="3" selected>★ 3</option>
+              <option value="4">★ 4</option>
+              <option value="5">★ 5</option>
+            </select>
+          </div>
+          <div style="display: flex; gap: 6px;">
+            <select id="rebalance-custom-task-category" style="flex: 1;"></select>
+            <button class="btn btn-primary btn-sm" id="btn-rebalance-add-task" style="white-space: nowrap;">+ 업무 추가</button>
+          </div>
+        </div>
 
-          <!-- 4. 미완료 업무 목록 및 묶음 (수정사항 5번 반영) -->
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-            <label style="margin:0;">4. 남은 미완료 업무 목록</label>
-            <button class="btn btn-warning btn-sm" id="btn-rebalance-bundle-selected" style="display: none; padding: 2px 8px; font-size: 11px;">
+        <!-- 카드 4: 미완료 업무 목록 & 고정핀 · 묶음 -->
+        <div class="card">
+          <div class="card-title">
+            <span>4. 미완료 업무 고정 & 묶음</span>
+            <button class="btn btn-warning btn-sm" id="btn-rebalance-bundle-selected" style="display: none; padding: 3px 9px; font-size: 11px;">
               선택 업무 묶기 🔗
             </button>
           </div>
-          <p style="font-size: 11px; color: var(--text-muted); margin-bottom: 6px; line-height: 1.5;">
-            • 체크박스로 여러 업무를 선택해 <strong>[선택 업무 묶기 🔗]</strong>로 1인 묶음을 만들 수 있습니다.<br>
-            • <strong>📌 고정핀</strong>을 켜면 재조율 시 기존 담당자가 유지되고, 고정이 안 된 업무만 공정 분배됩니다.
-          </p>
-          <div id="rebalance-uncompleted-list" style="max-height: 180px; overflow-y: auto; margin-bottom: 14px; display: flex; flex-direction: column; gap: 6px;"></div>
+          <div style="background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 11px; color: #475569; line-height: 1.5; margin-bottom: 10px;">
+            • <strong>📌 고정핀</strong>: 켠 업무는 기존 담당자가 유지되고, 안 켠 업무만 재분배됩니다.<br>
+            • <strong>체크박스</strong>: 여러 업무를 선택해 1인 묶음으로 묶을 수 있습니다.
+          </div>
+          <div id="rebalance-uncompleted-list" style="max-height: 240px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px;"></div>
+        </div>
 
-          <button class="btn btn-primary" id="btn-execute-rebalance" style="padding: 13px;">
-            ⚖️ 재조율하기 (남은 일 공정 분배)
+        <button class="btn btn-primary" id="btn-execute-rebalance" style="padding: 15px; font-size: 15px;">
+          ⚖️ 재조율하기 (결과 화면에서 확인) →
+        </button>
+      </div>
+    </section>
+
+    <!-- 6단계 화면: 재조율 결과 전용 확인 화면 -->
+    <section id="view-rebalance-result" class="view-section">
+      <div id="rebalance-result-summary-box" style="margin-bottom: 12px;"></div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>재조율 배분 결과</span>
+          <span class="badge badge-success">미리보기</span>
+        </div>
+        <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">
+          📌 고정된 업무는 기존 담당자에게 유지되었고, 나머지 미완료 업무가 공정하게 배분되었습니다.
+        </p>
+        <div id="rebalance-result-member-cards" style="display: flex; flex-direction: column; gap: 10px;"></div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <div style="display: flex; gap: 6px;">
+          <button class="btn btn-secondary" id="btn-rebalance-back-to-edit" style="flex: 1;">
+            ← 다시 수정
+          </button>
+          <button class="btn btn-warning" id="btn-rebalance-reassign" style="flex: 1.4;">
+            🎲 다시 재조율하기
           </button>
         </div>
+        <button class="btn btn-secondary btn-sm" id="btn-rebalance-restore-initial" style="display: none; padding: 10px; font-weight: 800; border: 1px solid var(--border);">
+          ↩️ 처음 재조율로 되돌리기
+        </button>
+        <button class="btn btn-success" id="btn-rebalance-confirm" style="padding: 14px; font-size: 15px;">
+          ✅ 이대로 확정하기 (역할 탭으로)
+        </button>
       </div>
     </section>
 
@@ -1337,9 +1409,14 @@
       bundleQueue: [],
       rebalanceBundleQueue: [],
       pamphletOpen: false,
+      bundleGuideOpen: false,
       editingTaskId: null,
       initialDraftAssignment: null,
-      lastRebalanceSummary: null
+      lastRebalanceSummary: null,
+      initialRebalanceAssignment: null,
+      initialRebalanceSummary: null,
+      rebalancePreSnapshot: null,
+      rebalanceReassignCount: 0
     };
 
     function loadState() {
@@ -1403,6 +1480,7 @@
             'input-member': '4/4 팀원등록',
             'confirm': '배정 전 확인',
             'draft': '초안 배분',
+            'rebalance-result': '재조율 결과',
             'main': state.teamName || '진행 중'
           };
           headerStatus.innerText = stageLabels[state.stage] || 'TeamFit';
@@ -1420,6 +1498,7 @@
       else if (state.stage === 'input-member') renderInputMember();
       else if (state.stage === 'confirm') renderConfirmView();
       else if (state.stage === 'draft') renderDraftView();
+      else if (state.stage === 'rebalance-result') renderRebalanceResultView();
       else if (state.stage === 'main') renderMainView();
     }
 
@@ -1508,7 +1587,7 @@
       const contentWrap = document.getElementById('pamphlet-content-wrap');
       const toggleIcon = document.getElementById('pamphlet-toggle-icon');
       contentWrap.style.display = state.pamphletOpen ? 'block' : 'none';
-      toggleIcon.innerText = state.pamphletOpen ? '▲ 닫기' : '▼ 열기';
+      toggleIcon.innerText = state.pamphletOpen ? '샘플 닫기 ▲' : '샘플 열기 ▼';
 
       const container = document.getElementById('pamphlet-templates-container');
       container.innerHTML = '';
@@ -1705,7 +1784,18 @@
        5. 3단계 화면: 다중 묶음 설정 & 4단계 화면: 팀원 등록
        ========================================================= */
     function renderInputBundle() {
+      const content = document.getElementById('bundle-guide-content');
+      const icon = document.getElementById('bundle-guide-icon');
+      if (content && icon) {
+        content.style.display = state.bundleGuideOpen ? 'block' : 'none';
+        icon.innerText = state.bundleGuideOpen ? '닫기 ▲' : '열기 ▼';
+      }
       renderBundleSelectionCarousel();
+    }
+
+    function toggleBundleGuide() {
+      state.bundleGuideOpen = !state.bundleGuideOpen;
+      renderInputBundle();
     }
 
     function goMemberStep() {
@@ -2813,7 +2903,7 @@
     }
 
     // 재조율 실행: 고정핀(pinned)이 켜진 활동 팀원의 업무는 유지하고, 고정되지 않은 미완료 업무는 신규 팀원 포함 공정 재분배
-    function executeRebalance() {
+    function executeRebalance(isReassign = false) {
       const activeMembers = state.members.filter(m => !m.left);
       if (activeMembers.length === 0) {
         alert('활동 중인 팀원이 없습니다. 팀원을 최소 1명 이상 유지해주세요.');
@@ -2838,22 +2928,25 @@
         return;
       }
 
-      // 재조율 전 담당자 스냅샷 저장 (변경 내역 요약용)
-      const prevMap = {};
-      tasksToAssign.forEach(t => {
-        const prevM = state.members.find(m => m.id === t.assignedTo);
-        let prevName = '미배정';
-        if (prevM) {
-          prevName = prevM.left ? `${prevM.name}(하차)` : prevM.name;
-        } else if (t.prevLeftMemberName) {
-          prevName = `${t.prevLeftMemberName}(하차)`;
-        }
-        prevMap[t.id] = {
-          id: t.assignedTo || null,
-          name: prevName
-        };
-        delete t.prevLeftMemberName;
-      });
+      // 최초 재조율 실행 시에만 재조율 전 담당자 스냅샷 저장 (다시 재조율 시에도 원래 상태 대비 변경 내역 유지)
+      if (!isReassign || !state.rebalancePreSnapshot) {
+        const prevMap = {};
+        tasksToAssign.forEach(t => {
+          const prevM = state.members.find(m => m.id === t.assignedTo);
+          let prevName = '미배정';
+          if (prevM) {
+            prevName = prevM.left ? `${prevM.name}(하차)` : prevM.name;
+          } else if (t.prevLeftMemberName) {
+            prevName = `${t.prevLeftMemberName}(하차)`;
+          }
+          prevMap[t.id] = {
+            id: t.assignedTo || null,
+            name: prevName
+          };
+          delete t.prevLeftMemberName;
+        });
+        state.rebalancePreSnapshot = prevMap;
+      }
 
       // 활동 팀원들의 현재 가중치 (완료 업무 + 고정핀으로 유지되는 미완료 업무)
       const memberStars = {};
@@ -2864,7 +2957,7 @@
         memberStars[m.id] = keptTasks.reduce((sum, t) => sum + t.stars, 0);
       });
 
-      // tasksToAssign 안에서 묶음(bundleId) 단위 그룹화 (새로 묶었거나 하차자가 묶음 유지한 경우)
+      // tasksToAssign 안에서 묶음(bundleId) 단위 그룹화
       const bundleGroups = {};
       const normalTasks = [];
 
@@ -2886,7 +2979,8 @@
           bundleId: bId,
           tasks: tasks,
           role: tasks[0].category,
-          stars: starsSum
+          stars: starsSum,
+          prevAssigned: tasks[0].assignedTo
         });
       });
 
@@ -2895,12 +2989,17 @@
           isBundle: false,
           tasks: [t],
           role: t.category,
-          stars: t.stars
+          stars: t.stars,
+          prevAssigned: t.assignedTo
         });
       });
 
-      // 가중치가 큰 묶음/업무부터 순서대로 분배
-      workUnits.sort((a, b) => b.stars - a.stars);
+      // 다시 재조율 시에는 순서를 섞고, 최초 재조율 시에는 가중치 큰 순서대로 분배
+      if (isReassign) {
+        workUnits.sort(() => Math.random() - 0.5);
+      } else {
+        workUnits.sort((a, b) => b.stars - a.stars);
+      }
 
       const hasLeftMember = state.members.some(m => m.left);
       const mode = hasLeftMember ? 'drop' : 'join';
@@ -2909,12 +3008,19 @@
         let candidateMembers = activeMembers;
 
         if (mode !== 'drop') {
-          // 선호 카테고리 매칭 검토 (가중치 편차가 2점 이하인 경우에만 선호 반영)
           const matchingMembers = activeMembers.filter(m => m.role === unit.role);
           const globalMin = Math.min(...activeMembers.map(m => memberStars[m.id]));
           const safeMatching = matchingMembers.filter(m => memberStars[m.id] <= globalMin + 2);
           if (safeMatching.length > 0) {
             candidateMembers = safeMatching;
+          }
+        }
+
+        // 다시 재조율 시 이전 담당자와 다른 사람에게 우선 기회 부여
+        if (isReassign && activeMembers.length > 1 && unit.prevAssigned) {
+          const diffMembers = candidateMembers.filter(m => m.id !== unit.prevAssigned);
+          if (diffMembers.length > 0) {
+            candidateMembers = diffMembers;
           }
         }
 
@@ -2938,8 +3044,9 @@
         memberStars[chosen.id] += unit.stars;
       });
 
-      // 재조율 변경 내역 요약 생성
+      // 재조율 변경 내역 요약 생성 (재조율 시작 전 스냅샷 대비)
       const changes = [];
+      const prevMap = state.rebalancePreSnapshot || {};
       tasksToAssign.forEach(t => {
         const prev = prevMap[t.id];
         if (prev && prev.id !== t.assignedTo) {
@@ -2952,13 +3059,126 @@
           });
         }
       });
-      state.lastRebalanceSummary = { changes };
+      state.lastRebalanceSummary = {
+        title: '⚖️ 재조율 변경 내역 요약',
+        changes
+      };
+
+      if (!isReassign) {
+        state.initialRebalanceAssignment = state.selectedTasks.map(t => ({ id: t.id, assignedTo: t.assignedTo }));
+        state.initialRebalanceSummary = JSON.parse(JSON.stringify(state.lastRebalanceSummary));
+        state.rebalanceReassignCount = 0;
+      } else {
+        state.rebalanceReassignCount = (state.rebalanceReassignCount || 0) + 1;
+      }
 
       saveState();
-      state.stage = 'main';
-      state.currentNavTab = 'roles';
+      state.stage = 'rebalance-result';
       render();
-      alert('고정된 업무는 유지되고, 나머지 미완료 업무가 공정하게 재분배되었습니다! 상단 변경 내역을 확인해주세요.');
+    }
+
+    function reassignRebalanceTasks() {
+      executeRebalance(true);
+    }
+
+    function restoreInitialRebalanceTasks() {
+      if (!state.initialRebalanceAssignment) {
+        alert('기억된 처음 재조율 정보가 없습니다.');
+        return;
+      }
+      state.selectedTasks.forEach(t => {
+        const init = state.initialRebalanceAssignment.find(item => item.id === t.id);
+        if (init) t.assignedTo = init.assignedTo;
+      });
+      if (state.initialRebalanceSummary) {
+        state.lastRebalanceSummary = JSON.parse(JSON.stringify(state.initialRebalanceSummary));
+      }
+      state.rebalanceReassignCount = 0;
+      saveState();
+      renderRebalanceResultView();
+      alert('처음 재조율되었던 상태로 되돌렸습니다.');
+    }
+
+    function renderRebalanceResultView() {
+      const summaryBox = document.getElementById('rebalance-result-summary-box');
+      if (summaryBox) {
+        const changes = (state.lastRebalanceSummary && state.lastRebalanceSummary.changes) ? state.lastRebalanceSummary.changes : [];
+        summaryBox.innerHTML = `
+          <div class="card" style="background:#eff6ff; border-color:#93c5fd; margin-bottom:0; padding:12px;">
+            <div style="font-size:13px; font-weight:800; color:#1e40af; margin-bottom:8px;">
+              ⚖️ 재조율 변경 내역 요약 (${changes.length}건 변경)
+            </div>
+            ${changes.length === 0
+              ? '<div style="font-size:12px; color:#1e3a8a;">담당자가 변경된 업무가 없습니다.</div>'
+              : `<div style="display:flex; flex-direction:column; gap:5px;">
+                  ${changes.map(c => `
+                    <div style="background:#ffffff; border:1px solid #bfdbfe; border-radius:6px; padding:6px 8px; font-size:11px; display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                      <div style="flex:1; min-width:0;">
+                        <span style="font-weight:700; color:#0f172a;">${c.taskName}</span>
+                        <span class="badge" style="font-size:9px; margin-left:3px;">${c.category}</span>
+                      </div>
+                      <span style="font-weight:800; color:#1d4ed8; white-space:nowrap;">${c.fromName} → ${c.toName}</span>
+                    </div>
+                  `).join('')}
+                </div>`
+            }
+          </div>
+        `;
+      }
+
+      const restoreBtn = document.getElementById('btn-rebalance-restore-initial');
+      if (restoreBtn) {
+        restoreBtn.style.display = (state.rebalanceReassignCount > 0 && state.initialRebalanceAssignment) ? 'block' : 'none';
+      }
+
+      const container = document.getElementById('rebalance-result-member-cards');
+      if (!container) return;
+      container.innerHTML = '';
+
+      const totalStars = state.selectedTasks.reduce((sum, t) => sum + t.stars, 0);
+      const activeMembers = state.members.filter(m => !m.left);
+
+      activeMembers.forEach(m => {
+        const assigned = state.selectedTasks.filter(t => t.assignedTo === m.id);
+        const mStars = assigned.reduce((sum, t) => sum + t.stars, 0);
+        const ratio = totalStars > 0 ? Math.round((mStars / totalStars) * 100) : 0;
+
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.style.marginBottom = '0';
+        card.innerHTML = `
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span style="font-size: 15px; font-weight: 800;">${m.name}</span>
+              <span class="badge" style="font-size:10px;">선호: ${m.role}</span>
+              <span class="badge badge-success" style="font-size:10px;">기여도 ${ratio}%</span>
+            </div>
+            <strong style="color: var(--primary);">★ ${mStars}점</strong>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:4px;">
+            ${assigned.length === 0 ? '<div style="font-size:12px; color:#94a3b8; text-align:center; padding:6px;">배정된 업무 없음</div>' : ''}
+            ${assigned.map(t => {
+              const bInfo = getBundleColorInfo(t.bundleId);
+              let cardStyle = '';
+              let tagHtml = '';
+              if (bInfo) {
+                cardStyle = `background: ${bInfo.colorObj.bg}; border: 1px solid ${bInfo.colorObj.border};`;
+                tagHtml = `<span class="bundle-tag" style="background: ${bInfo.colorObj.badgeBg}; color: ${bInfo.colorObj.text};">🔗 묶음 ${bInfo.bundleNumber}</span>`;
+              }
+              const pinBadge = (t.pinned && !t.completed) ? `<span class="badge" style="font-size:9px; background:#eff6ff; color:#1d4ed8;">📌 고정</span>` : '';
+              return `
+                <div class="task-card ${t.completed ? 'completed' : ''}" style="margin:0; padding:6px 8px; font-size:12px; ${cardStyle}">
+                  <div class="task-top">
+                    <span style="font-weight:700;">${t.name} <span class="badge" style="font-size:10px;">${t.category}</span> ${pinBadge} ${tagHtml}</span>
+                    <span class="stars">${'★'.repeat(t.stars)}</span>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+        container.appendChild(card);
+      });
     }
 
     /* =========================================================
@@ -2992,9 +3212,14 @@
           bundleQueue: [],
           rebalanceBundleQueue: [],
           pamphletOpen: false,
+          bundleGuideOpen: false,
           editingTaskId: null,
           initialDraftAssignment: null,
-          lastRebalanceSummary: null
+          lastRebalanceSummary: null,
+          initialRebalanceAssignment: null,
+          initialRebalanceSummary: null,
+          rebalancePreSnapshot: null,
+          rebalanceReassignCount: 0
         };
         saveState();
         render();
@@ -3094,7 +3319,24 @@
       document.getElementById('rebalance-new-member-name').addEventListener('keydown', (e) => {
         if (e.key === 'Enter') addRebalanceMember();
       });
-      document.getElementById('btn-execute-rebalance').addEventListener('click', executeRebalance);
+      document.getElementById('btn-execute-rebalance').addEventListener('click', () => executeRebalance(false));
+
+      // 재조율 결과 화면 버튼들
+      document.getElementById('btn-rebalance-back-to-edit').addEventListener('click', () => {
+        state.stage = 'main';
+        state.currentNavTab = 'rebalance';
+        saveState();
+        render();
+      });
+      document.getElementById('btn-rebalance-reassign').addEventListener('click', reassignRebalanceTasks);
+      document.getElementById('btn-rebalance-restore-initial').addEventListener('click', restoreInitialRebalanceTasks);
+      document.getElementById('btn-rebalance-confirm').addEventListener('click', () => {
+        state.rebalancePreSnapshot = null;
+        state.stage = 'main';
+        state.currentNavTab = 'roles';
+        saveState();
+        render();
+      });
 
       // 실시간 입력값 동기화
       document.getElementById('input-team-name').addEventListener('input', (e) => {
